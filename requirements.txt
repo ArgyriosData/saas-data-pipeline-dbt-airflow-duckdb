@@ -1,0 +1,9 @@
+duckdb
+pandas
+numpy
+scikit-learn
+dbt-core
+dbt-duckdb
+apache-airflow
+apache-airflow-providers-standard
+pendulum

@@ -1,0 +1,65 @@
+version: 2
+
+
+models:
+  - name: stg_users
+    description: "Cleaned staging model containing user information."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_events
+    description: "Cleaned staging model containing user activity events."
+    columns:
+      - name: event_id
+        description: "Unique identifier for each recorded event."
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+
+  - name: stg_subscriptions
+    description: "Cleaned staging model containing customer subscription information."
+    columns:
+      - name: subscription_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+
+  - name: stg_payments
+    description: "Cleaned staging model containing customer payment transactions."
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: subscription_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_subscriptions')
+                field: subscription_id

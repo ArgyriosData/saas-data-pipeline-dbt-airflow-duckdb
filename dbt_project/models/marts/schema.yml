@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: monthly_new_users
+    description: "Monthly count of newly registered users."
+
+  - name: monthly_active_users
+    description: "Monthly count of unique users who started at least one session."
+
+  - name: revenue_metrics
+    description: "Overall revenue metrics including total revenue, ARPU and ARPPU."
+
+  - name: monthly_revenue_performance
+    description: "Monthly revenue performance including cumulative revenue and month-over-month growth."
+
+  - name: customer_ltv
+    description: "Customer lifetime value analysis, including historical revenue, payments and subscription duration by status."
+
+  - name: activation_metrics
+    description: "Analysis of the time required for users to complete their first project after registration."
+
+  - name: monthly_customer_churn
+    description: "Monthly customer subscription activity, including new, active and cancelled customers, and customer churn rate."
+
+  - name: monthly_revenue_churn
+    description: "Monthly subscription revenue activity, including new, active and cancelled revenue, and revenue churn rate."
+  - name: ml_subscription_dataset
+    description: "User-level behavioural dataset for subscription classification."
+    columns:
+      - name: user_id
+        description: "Unique user identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: target_subscribed
+        description: "Whether the user has ever subscribed (1) or not (0)."
+        data_tests:
+          - not_null
